@@ -135,7 +135,7 @@ function renderPayments() {
     tbody.innerHTML = `
       <tr>
         <td colspan="5" class="py-8 text-center text-slate-500 text-xs">
-          טרם נרשמו תשלומים בפועל. בחרו יעד (חברת הרכב או אבא) והזינו תשלום למעקב שוטף.
+          טרם נרשמו תשלומים בפועל. בחרו יעד (הבנק או אבא) והזינו תשלום למעקב שוטף.
         </td>
       </tr>
     `;
@@ -146,7 +146,7 @@ function renderPayments() {
   tbody.innerHTML = sorted.map(p => {
     const isCar = p.target === 'car';
     const badge = isCar
-      ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-electricCyan-500/15 text-electricCyan-400 border border-electricCyan-500/30">חברת הרכב</span>'
+      ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-electricCyan-500/15 text-electricCyan-400 border border-electricCyan-500/30">הבנק</span>'
       : '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-limePulse-500/15 text-limePulse-400 border border-limePulse-500/30">אבא (0%)</span>';
 
     return `
@@ -193,7 +193,7 @@ function bindTrackerForm() {
     renderPayments();
     document.getElementById('pay-amount').value = '';
     document.getElementById('pay-note').value = '';
-    const targetLabel = target === 'car' ? 'לחברת הרכב' : 'לאבא';
+    const targetLabel = target === 'car' ? 'לבנק' : 'לאבא';
     showToast(`נרשם תשלום של ${fmtCurrency(amount)} ${targetLabel}!`);
   });
 
@@ -283,7 +283,7 @@ function renderQuickFill() {
   document.getElementById('qf-month').textContent = row ? `(לפי התוכנית ל${row.label})` : '';
   document.getElementById('qf-done').classList.toggle('hidden', !!row || payRows.length === 0);
 
-  setBtn('qf-car', 'car', row ? row.carPayment : 0, 'תשלום לחברת הרכב', `תשלום ${row ? row.label : ''} לחברת הרכב`);
+  setBtn('qf-car', 'car', row ? row.carPayment : 0, 'תשלום לבנק', `תשלום ${row ? row.label : ''} לבנק`);
   setBtn('qf-dad', 'dad', row ? row.dadPayment : 0, 'החזר חודשי לאבא', `החזר ${row ? row.label : ''} לאבא`);
   setBtn('qf-dad-full', 'dad', row && dadRemaining > 0 ? state.dadTarget : 0, 'תקציב מלא לאבא', `החזר מלא לאבא ${row ? row.label : ''}`);
 }

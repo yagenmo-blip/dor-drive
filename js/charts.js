@@ -73,7 +73,7 @@ function initCharts() {
             pointHoverRadius: 6
           },
           {
-            label: 'יתרת הלוואת חברת הרכב',
+            label: 'יתרת הלוואת הבנק',
             data: [],
             borderColor: '#C2410C',
             backgroundColor: 'rgba(194, 65, 12, 0.08)',
@@ -145,7 +145,7 @@ function updateCharts(calc) {
  */
 const MONEY_SEGMENTS = [
   { key: 'actualSalary',       label: 'משכורת לבית',     color: '#17212B' },
-  { key: 'initialCarMonthly',  label: 'חברת הרכב',       color: '#C2410C' },
+  { key: 'initialCarMonthly',  label: 'הבנק',       color: '#C2410C' },
   { key: 'initialDadMonthly',  label: 'אבא (0%)',        color: '#0F766E' },
   { key: 'monthlyReserveBase', label: 'רזרבה בעסק',      color: '#F5B700' },
   { key: 'vatNet',             label: 'מע״מ נטו',        color: '#6B7380' },

@@ -49,14 +49,14 @@ function buildPrintReport() {
         <h2>מימון</h2>
         <table class="pr-table">
           ${row('הלוואה מאבא (0%)', fmtCurrency(state.dadLoan))}
-          ${row('הלוואת חברת הרכב', fmtCurrency(state.carLoan))}
+          ${row('הלוואת הבנק', fmtCurrency(state.carLoan))}
           ${row('ריבית שנתית', `${state.carLoanRate.toFixed(2)}%`)}
           ${row('מסלול סילוק', modeText)}
           ${row('תקציב החזר חודשי', fmtCurrency(state.dadTarget))}
           ${row('גישור (מע״מ + רכב ישן)', fmtCurrency(calc.bridgeTotal))}
-          ${row('סיום הלוואת רכב', calc.carEndDateLabel)}
+          ${row('סיום הלוואת הבנק', calc.carEndDateLabel)}
           ${row('סיום הלוואה מאבא', calc.dadEndDateLabel)}
-          ${row('סה״כ ריבית לחברת הרכב', fmtCurrency(calc.totalCarInterestPaid))}
+          ${row('סה״כ ריבית לבנק', fmtCurrency(calc.totalCarInterestPaid))}
         </table>
       </div>
       <div>
@@ -74,7 +74,7 @@ function buildPrintReport() {
         <h2>ניתוב הנטו</h2>
         <table class="pr-table">
           ${row('משכורת לבית', fmtCurrency(calc.actualSalary))}
-          ${row('החזר לחברת הרכב', fmtCurrency(calc.initialCarMonthly))}
+          ${row('החזר לבנק', fmtCurrency(calc.initialCarMonthly))}
           ${row('החזר לאבא', fmtCurrency(calc.initialDadMonthly))}
           ${row('רזרבה בעסק', fmtCurrency(calc.monthlyReserveBase))}
         </table>
@@ -104,7 +104,7 @@ function buildPrintReport() {
       <h2>מעקב בפועל מול התוכנית (נכון ל${ymToHebrew(pva.asOf)})</h2>
       <table class="pr-table">
         <tr><th></th><th class="num">מתוכנן</th><th class="num">שולם בפועל</th><th class="num">פער</th></tr>
-        <tr><td>חברת הרכב</td><td class="num">${fmtCurrency(pva.plannedCar)}</td><td class="num">${fmtCurrency(pva.actualCar)}</td><td class="num">${fmtCurrency(pva.diffCar)}</td></tr>
+        <tr><td>הבנק</td><td class="num">${fmtCurrency(pva.plannedCar)}</td><td class="num">${fmtCurrency(pva.actualCar)}</td><td class="num">${fmtCurrency(pva.diffCar)}</td></tr>
         <tr><td>אבא (0%)</td><td class="num">${fmtCurrency(pva.plannedDad)}</td><td class="num">${fmtCurrency(pva.actualDad)}</td><td class="num">${fmtCurrency(pva.diffDad)}</td></tr>
       </table>
       <div class="pr-sub">לו״ז הקמה: ${doneSteps} מתוך ${STAGE_A_ITEMS.length} משימות הושלמו</div>
@@ -115,8 +115,8 @@ function buildPrintReport() {
       <table class="pr-table pr-schedule">
         <thead>
           <tr>
-            <th>#</th><th>חודש</th><th class="num">תשלום רכב</th><th class="num">ריבית</th>
-            <th class="num">יתרת רכב</th><th class="num">תשלום לאבא</th><th class="num">יתרת אבא</th><th class="num">רזרבה</th>
+            <th>#</th><th>חודש</th><th class="num">תשלום לבנק</th><th class="num">ריבית</th>
+            <th class="num">יתרת הבנק</th><th class="num">תשלום לאבא</th><th class="num">יתרת אבא</th><th class="num">רזרבה</th>
           </tr>
         </thead>
         <tbody>${scheduleRows}</tbody>

@@ -147,7 +147,7 @@ function updateUI() {
     : `סילוק מואץ ראשון (${state.carLoanRate}%)`;
 
   document.getElementById('out-dad-status').textContent = state.repaymentMode === 'avalanche' && state.carLoan > 0
-    ? 'מתחיל מיד עם סגירת הלוואת הרכב'
+    ? 'מתחיל מיד עם סגירת הלוואת הבנק'
     : calc.availableDebtBudget >= state.dadTarget
       ? 'יתרת תקציב החוב החודשי (0%)'
       : 'מופחת להגנת משכורת הבית';
@@ -202,9 +202,9 @@ function exportScheduleCSV() {
     const headers = [
       '#',
       'חודש ושנה',
-      'תשלום לחברת הרכב (₪)',
+      'תשלום לבנק (₪)',
       'מתוכו ריבית (₪)',
-      'יתרת חברת הרכב (₪)',
+      'יתרת הבנק (₪)',
       'תשלום לאבא 0% (₪)',
       'יתרת חוב לאבא (₪)',
       'הפרשה לרזרבה (₪)',

@@ -266,7 +266,7 @@ function updateBudgetSummary(calc) {
   setTxt('setup-sum-loan', fmtCurrency(state.carLoan));
   const surplus = state.dadLoan + state.carSale + state.vatRefund - state.setupTotal;
   setTxt('setup-sum-note', surplus > 0
-    ? `המימון מכסה את כל עלות ההקמה, ואין צורך בהלוואה מחברת הרכב (נשארים ${fmtCurrency(surplus)}). את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.`
+    ? `המימון מכסה את כל עלות ההקמה, ואין צורך בהלוואה מהבנק (נשארים ${fmtCurrency(surplus)}). את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.`
     : 'את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.');
 
   // Simulator + overview readouts
@@ -358,7 +358,7 @@ function bindBudget() {
 function updateOverviewBudgetTexts() {
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const k = n => (n >= 1000 ? `${(Math.round(n / 100) / 10).toLocaleString('he-IL')}K` : fmtNumber(n));
-  setTxt('ov-loans-split', `${k(state.dadLoan)} אבא (0%) + ${k(state.carLoan)} חברת רכב`);
+  setTxt('ov-loans-split', `${k(state.dadLoan)} אבא (0%) + ${k(state.carLoan)} בנק`);
   setTxt('ov-bridge-vat', fmtCurrency(state.vatRefund));
   setTxt('ov-bridge-sale', fmtCurrency(state.carSale));
   setTxt('ov-capital-total', fmtCurrency(state.dadLoan + state.carLoan + state.carSale + state.vatRefund));

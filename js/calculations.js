@@ -106,7 +106,7 @@ function calculateFinancials() {
   let remDad = dadLoan;
   let totalCarInterestPaid = 0;
   let cumulativeReserve = 0;
-  let carEndDateLabel = carLoan === 0 ? 'ללא הלוואת רכב' : 'לא סולק';
+  let carEndDateLabel = carLoan === 0 ? 'ללא הלוואה מהבנק' : 'לא סולק';
   let dadEndDateLabel = dadLoan === 0 ? 'ללא הלוואה מאבא' : 'לא סולק';
   let carClosed = carLoan === 0;
   let dadClosed = dadLoan === 0;
