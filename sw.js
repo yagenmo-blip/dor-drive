@@ -2,7 +2,7 @@
  * Service worker — makes the app installable and lets it open without internet.
  * Strategy: network first (so updates show up right away), cached copy as a fallback when offline.
  */
-const CACHE = 'dordrive-v1';
+const CACHE = 'dordrive-v2';
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -23,7 +23,9 @@ self.addEventListener('fetch', (event) => {
   if (!cacheable) return;
 
   event.respondWith(
-    fetch(req)
+    // Same-origin files: always revalidate with the server (GitHub Pages lets browsers keep files 10 min),
+    // so a new password or update is picked up right away.
+    fetch(url.origin === self.location.origin ? new Request(req, { cache: 'no-cache' }) : req)
       .then(res => {
         if (res && (res.ok || res.type === 'opaque')) {
           const copy = res.clone();
