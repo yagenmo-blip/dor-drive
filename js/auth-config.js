@@ -5,7 +5,7 @@
  * (see README, "החלפת סיסמה").
  */
 const AUTH_SALT = 'dordrive-2027';
-const AUTH_HASH = '75a3bc24100e786d94ab668f1f2b18d1a00d2933bd3bc55ae91abb7464dee474';
+const AUTH_HASH = '5af2bbb228f67dbc55b66faa56f6b6178cf2ea88ea6d0573f096c0fa020e84bb';
 const AUTH_KEY = 'dordrive_auth_v1';
 
 // Runs in <head>: unlock right away for a device that was remembered, so the app doesn't flash the login screen
