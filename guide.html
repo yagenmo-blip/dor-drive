@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדריך למשתמש — דור דרייב</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#17212B" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .guide h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 .75rem; scroll-margin-top: 1.5rem; }
+    .guide h3 { font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 .4rem; }
+    .guide p, .guide li { line-height: 1.75; color: #3F4752; }
+    .guide ol { list-style: decimal; padding-right: 1.4rem; }
+    .guide ul { list-style: disc; padding-right: 1.4rem; }
+    .guide li + li { margin-top: .35rem; }
+    .guide strong { color: #17212B; }
+    .tip { background: #FFF6D6; border: 1px solid #F5D36B; border-radius: 1rem; padding: .85rem 1rem; color: #3A3200; }
+    .tip p { color: #3A3200; margin: 0; }
+    @media print {
+      body > header, .no-print { display: none !important; }
+      .guide section { break-inside: avoid; border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper">
+
+  <header class="bg-ink-900 text-paper">
+    <div class="max-w-3xl mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#F5B700"></rect><path d="M14 30 L18 10 M26 30 L22 10" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path><path d="M20 15.5v1M20 21v1M20 26.5v1" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path></svg>
+        <div>
+          <div class="font-display text-xl font-extrabold">מדריך למשתמש</div>
+          <div class="text-sm text-ink-300">דור דרייב — תוכנית עסקית 2027</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="window.print()" class="no-print px-4 min-h-[44px] rounded-xl text-sm font-bold bg-ink-800 border border-ink-700 hover:bg-ink-700">הדפסה</button>
+        <a href="./" class="flex items-center px-4 min-h-[44px] rounded-xl text-sm font-bold bg-signal-500 text-ink-900 hover:bg-signal-400">חזרה לאפליקציה</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide max-w-3xl mx-auto px-5 py-8 space-y-6">
+
+    <nav aria-label="תוכן העניינים" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <div class="font-display font-bold text-lg mb-2">תוכן העניינים</div>
+      <ol class="grid sm:grid-cols-2 gap-x-6">
+        <li><a class="underline underline-offset-4" href="#login">כניסה לאפליקציה</a></li>
+        <li><a class="underline underline-offset-4" href="#install">שמירה במסך הבית</a></li>
+        <li><a class="underline underline-offset-4" href="#tabs">ארבע הלשוניות</a></li>
+        <li><a class="underline underline-offset-4" href="#simulator">שימוש בסימולטור</a></li>
+        <li><a class="underline underline-offset-4" href="#payments">רישום תשלום</a></li>
+        <li><a class="underline underline-offset-4" href="#backup">גיבוי ומעבר מכשיר</a></li>
+        <li><a class="underline underline-offset-4" href="#report">דוח ו-PDF</a></li>
+        <li><a class="underline underline-offset-4" href="#faq">שאלות נפוצות</a></li>
+      </ol>
+    </nav>
+
+    <section id="login" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>1. כניסה לאפליקציה</h2>
+      <ol>
+        <li>פותחים את הקישור לאפליקציה (או את האייקון הצהוב במסך הבית).</li>
+        <li>במסך <strong>"כניסה לדור דרייב"</strong> מקלידים את הסיסמה בשדה <strong>סיסמה</strong>. הכפתור <strong>"הצג"</strong> מראה את מה שהוקלד, כדי לוודא שאין טעות.</li>
+        <li>משאירים מסומן <strong>"לזכור אותי במכשיר הזה"</strong> — כך לא צריך להקליד סיסמה בכל פעם. במחשב משותף או של מישהו אחר, כדאי להוריד את הסימון.</li>
+        <li>לוחצים <strong>"כניסה"</strong>.</li>
+      </ol>
+      <h3>יציאה</h3>
+      <p>הכפתור עם החץ בצד שמאל של הסרגל העליון מוציא מהאפליקציה ומחזיר למסך הכניסה. אחרי יציאה צריך להקליד שוב את הסיסמה.</p>
+      <div class="tip mt-4"><p><strong>שכחתם את הסיסמה?</strong> פנו לאבא — הוא יכול לתת אותה שוב או להחליף אותה. הנתונים שכבר הוזנו לא נמחקים כשמחליפים סיסמה.</p></div>
+    </section>
+
+    <section id="install" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>2. שמירה במסך הבית</h2>
+      <p>כך האפליקציה נפתחת בלחיצה אחת, כמו כל אפליקציה אחרת, ועובדת גם בלי אינטרנט.</p>
+      <h3>אנדרואיד (כרום)</h3>
+      <ol>
+        <li>בסרגל העליון של האפליקציה לוחצים על הכפתור הצהוב <strong>"שמירה במסך הבית"</strong>.</li>
+        <li>מאשרים <strong>"התקנה"</strong>. האייקון הצהוב יופיע במסך הבית.</li>
+      </ol>
+      <h3>אייפון / אייפד (ספארי)</h3>
+      <ol>
+        <li>פותחים את הקישור בספארי.</li>
+        <li>לוחצים על כפתור <strong>השיתוף</strong> (ריבוע עם חץ למעלה) בתחתית המסך.</li>
+        <li>בוחרים <strong>"הוספה למסך הבית"</strong> ולוחצים <strong>"הוסף"</strong>.</li>
+      </ol>
+      <h3>מחשב (כרום או Edge)</h3>
+      <ol>
+        <li>לוחצים על <strong>"שמירה במסך הבית"</strong> בסרגל העליון, או על אייקון ההתקנה בשורת הכתובת.</li>
+        <li>מאשרים. האפליקציה תופיע בתפריט התחל ותיפתח בחלון משלה.</li>
+      </ol>
+    </section>
+
+    <section id="tabs" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>3. ארבע הלשוניות</h2>
+      <ul>
+        <li><strong>סקירה ונתוני בסיס</strong> — השורה התחתונה: מתי נסגרים כל החובות, כמה הלוואה מאבא וכמה לחברת הרכב, וציר זמן של סגירת כל הלוואה.</li>
+        <li><strong>סימולטור</strong> — כאן משחקים עם המספרים: כמות שיעורים, מחיר, ריבית, ביטוח, דלק ועוד. כל שינוי מתעדכן מיד בכל האפליקציה.</li>
+        <li><strong>לוח סילוקין</strong> — כל חודש בנפרד: כמה משלמים לחברת הרכב, כמה לאבא, מה היתרה וכמה נצבר בקופה.</li>
+        <li><strong>לו״ז הקמה ומעקב</strong> — רשימת משימות ההקמה, רישום התשלומים בפועל, ובדיקה האם אנחנו לפני או אחרי התוכנית.</li>
+      </ul>
+    </section>
+
+    <section id="simulator" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>4. שימוש בסימולטור</h2>
+      <ol>
+        <li>למעלה יש ארבעה <strong>תרחישים מוכנים</strong> (התוכנית הרגילה, ריאלי, קיצון שלילי, לחץ). לחיצה על אחד ממלאת את כל המספרים.</li>
+        <li>אפשר גם להזיז כל <strong>סליידר</strong> בנפרד. המספר ליד כל סליידר מראה את הערך הנוכחי.</li>
+        <li><strong>מסלול הסילוק</strong>: "פריסה קבועה (שפיצר)" — תשלום קבוע לחברת הרכב והשאר לאבא. "סילוק מואץ" — כל התקציב הולך קודם לחברת הרכב (שגובה ריבית) ורק אחר כך לאבא.</li>
+        <li><strong>"לאן הולך כל שקל"</strong> מראה איך ההכנסה החודשית מתחלקת: משכורת, הלוואות, רזרבה, מיסים והוצאות.</li>
+        <li>הכפתור <strong>"אפס לתוכנית"</strong> מחזיר את כל המספרים לתוכנית המקורית.</li>
+      </ol>
+      <div class="tip mt-4"><p>ההגדרות נשמרות לבד. אם סוגרים ופותחים שוב — הכל נשאר כמו שהיה.</p></div>
+    </section>
+
+    <section id="payments" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>5. רישום תשלום</h2>
+      <ol>
+        <li>נכנסים ללשונית <strong>לו״ז הקמה ומעקב</strong>.</li>
+        <li>הדרך המהירה: לוחצים על אחד מכפתורי <strong>"הזנה מהירה"</strong> — הסכום של החודש לפי התוכנית ממולא לבד.</li>
+        <li>או ממלאים ידנית: <strong>יעד</strong> (חברת הרכב או אבא), <strong>תאריך</strong>, <strong>סכום</strong> ו<strong>הערה</strong> קצרה (למשל "אפריל").</li>
+        <li>לוחצים <strong>"הוסף"</strong>. התשלום מופיע בטבלה והיתרות מתעדכנות.</li>
+        <li>טעיתם? בטבלה יש כפתור <strong>"מחק"</strong> ליד כל תשלום.</li>
+      </ol>
+      <p class="mt-3">הכרטיס <strong>"מעקב בפועל מול התוכנית"</strong> מראה בירוק אם שילמתם יותר מהמתוכנן, ובאדום אם יש פיגור.</p>
+    </section>
+
+    <section id="backup" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>6. גיבוי ומעבר מכשיר</h2>
+      <p>כל הנתונים (תשלומים, צ׳ק-ליסט והגדרות) נשמרים <strong>רק במכשיר שבו הוזנו</strong>. כדי לא לאבד אותם, ולהעביר אותם למכשיר אחר:</p>
+      <ol>
+        <li>בלשונית <strong>לו״ז הקמה ומעקב</strong> לוחצים <strong>"גיבוי"</strong>. יורד קובץ קטן בשם dor_drive_backup.</li>
+        <li>שולחים את הקובץ לעצמכם (מייל, וואטסאפ, דרייב).</li>
+        <li>במכשיר החדש נכנסים לאפליקציה, לוחצים <strong>"שחזור"</strong> ובוחרים את הקובץ.</li>
+      </ol>
+      <div class="tip mt-4"><p>שחזור <strong>מחליף</strong> את כל מה שיש במכשיר באותו רגע. כדאי לעשות גיבוי פעם בחודש, אחרי רישום התשלומים.</p></div>
+    </section>
+
+    <section id="report" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>7. דוח ו-PDF</h2>
+      <ol>
+        <li>בסרגל העליון לוחצים <strong>"דוח / PDF"</strong>.</li>
+        <li>בחלון ההדפסה בוחרים מדפסת, או <strong>"שמירה כ-PDF"</strong> כדי לשלוח את הדוח בוואטסאפ או במייל.</li>
+      </ol>
+      <p class="mt-3">הדוח כולל את המספרים העיקריים, המימון, הרווח החודשי, המעקב בפועל ולוח הסילוקין המלא. ייצוא ללוח אקסל נמצא בלשונית <strong>לוח סילוקין</strong> ← "ייצוא ל-CSV".</p>
+    </section>
+
+    <section id="faq" class="bg-obsidian-900 border border-slate-800 rounded-3xl p-6">
+      <h2>8. שאלות נפוצות</h2>
+      <h3>הנתונים נעלמו!</h3>
+      <p>זה קורה אם מוחקים את היסטוריית הגלישה, עוברים לדפדפן אחר או למצב גלישה בסתר. משחזרים מקובץ הגיבוי האחרון (סעיף 6).</p>
+      <h3>האפליקציה עובדת בלי אינטרנט?</h3>
+      <p>כן, אחרי שנפתחה פעם אחת עם אינטרנט. העדכונים מגיעים כשיש שוב חיבור.</p>
+      <h3>מישהו אחר יכול לראות את התשלומים שלי?</h3>
+      <p>לא. התשלומים וההגדרות נשמרים רק במכשיר שלכם ולא נשלחים לשום מקום.</p>
+      <h3>המספרים בסימולטור הם התחייבות?</h3>
+      <p>לא. הם הערכה לפי ההנחות שהוזנו. כדאי לבדוק מול רואה החשבון וחברת המימון לפני החלטות.</p>
+    </section>
+
+    <div class="no-print text-center pt-2 pb-6">
+      <a href="./" class="inline-flex items-center px-6 min-h-[48px] rounded-xl font-bold bg-ink-900 text-paper hover:bg-ink-800">חזרה לאפליקציה</a>
+    </div>
+  </main>
+</body>
+</html>

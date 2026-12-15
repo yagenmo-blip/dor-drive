@@ -3,6 +3,10 @@
  * Shown only when printing (see @media print in styles.css). Ctrl+P works too, via beforeprint.
  */
 function buildPrintReport() {
+  if (document.documentElement.classList.contains('locked')) {
+    document.getElementById('print-report').innerHTML = '';
+    return;
+  }
   const calc = calculateFinancials();
   const pva = calcPlanVsActual(calc.schedule);
   const today = new Date().toLocaleDateString('he-IL');

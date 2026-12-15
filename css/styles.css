@@ -108,3 +108,13 @@ input[type="range"].slider-cyan::-moz-range-thumb {
   #print-report .pr-schedule tr { break-inside: avoid; }
   #print-report .pr-break { break-before: page; }
 }
+
+/* =================================================================== */
+/* Password gate: while <html class="locked">, only the login screen shows */
+/* =================================================================== */
+#auth-gate { display: none; }
+html.locked #auth-gate { display: flex; }
+html.locked body > *:not(#auth-gate):not(#toast-container) { display: none !important; }
+
+/* Install / home-screen instructions dialog */
+#install-dialog::backdrop { background: rgba(23, 33, 43, 0.55); }

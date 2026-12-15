@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>דור דרייב (Dor Drive) — תוכנית עסקית ומתווה החזר חוב 2027</title>
+
+  <!-- Installable app (home screen) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#17212B" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="דור דרייב" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+  <!-- Password gate: unlocks immediately on a remembered device -->
+  <script src="js/auth-config.js"></script>
 
   <!-- Google Fonts: Heebo & Assistant -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,6 +37,28 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased bg-paper selection:bg-signal-500 selection:text-ink-900">
 
+  <!-- Login screen (shown while <html> has class "locked") -->
+  <div id="auth-gate" class="min-h-screen items-center justify-center p-5 bg-paper">
+    <form id="auth-form" class="w-full max-w-sm bg-obsidian-900 border border-slate-800 rounded-3xl p-7 shadow-xl" autocomplete="on">
+      <svg class="w-14 h-14 mb-5" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#F5B700"></rect><path d="M14 30 L18 10 M26 30 L22 10" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path><path d="M20 15.5v1M20 21v1M20 26.5v1" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path></svg>
+      <h1 class="font-display text-2xl font-extrabold text-white">כניסה לדור דרייב</h1>
+      <p class="text-sm text-slate-400 mt-1 mb-6">התוכנית העסקית ומעקב ההחזרים. הקלידו את הסיסמה כדי להיכנס.</p>
+      <input type="text" name="username" value="dor-drive" autocomplete="username" class="hidden" tabindex="-1" aria-hidden="true" />
+      <label for="auth-password" class="block text-sm font-bold text-slate-300 mb-1.5">סיסמה</label>
+      <div class="flex gap-2">
+        <input id="auth-password" type="password" required autocomplete="current-password" class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-obsidian-950 text-white px-3 min-h-[48px] text-base focus:outline-none focus:ring-2 focus:ring-limePulse-500" />
+        <button id="auth-toggle" type="button" aria-pressed="false" aria-label="הצגת הסיסמה" class="px-3 min-h-[48px] rounded-xl border border-slate-700 text-sm font-bold text-slate-300 hover:bg-obsidian-800">הצג</button>
+      </div>
+      <label class="flex items-center gap-2.5 mt-4 text-sm text-slate-300 cursor-pointer min-h-[44px]">
+        <input id="auth-remember" type="checkbox" checked class="w-5 h-5 accent-limePulse-500" />
+        לזכור אותי במכשיר הזה
+      </label>
+      <p id="auth-error" role="alert" aria-live="assertive" class="min-h-[1.25rem] text-sm font-bold text-rose-400 mt-1"></p>
+      <button type="submit" class="w-full mt-2 min-h-[48px] rounded-xl bg-ink-900 text-paper font-bold text-base hover:bg-ink-800 transition-colors">כניסה</button>
+      <a href="guide.html#login" class="block text-center text-sm font-bold text-limePulse-400 underline underline-offset-4 mt-5">איך נכנסים? המדריך למשתמש</a>
+    </form>
+  </div>
+
   <!-- Toast Notification Container (No alert/confirm) -->
   <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -36,7 +71,7 @@
           <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" aria-hidden="true">
             <rect width="40" height="40" rx="10" fill="#F5B700"></rect>
             <path d="M14 30 L18 10 M26 30 L22 10" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path>
-            <path d="M20 13v3M20 20v3M20 27v2" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M20 15.5v1M20 21v1M20 26.5v1" stroke="#17212B" stroke-width="2.5" stroke-linecap="round"></path>
           </svg>
           <div>
             <h1 class="font-display text-xl sm:text-2xl font-extrabold leading-tight text-paper">דור דרייב <span class="text-ink-300 font-medium text-base">| Dor Drive</span></h1>
@@ -45,7 +80,7 @@
         </div>
 
         <!-- Live Executive Pill -->
-        <div class="flex items-center gap-3 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 self-start md:self-auto">
           <div class="bg-ink-800 border border-ink-700 rounded-2xl px-4 py-2 flex items-center gap-3.5 text-xs sm:text-sm">
             <div>
               <span class="text-ink-300 block text-[11px]">תרחיש פעיל</span>
@@ -65,6 +100,17 @@
           <button id="btn-print-report" type="button" title="הדפסה או שמירה כ-PDF" aria-label="הדפסת דוח / שמירה כ-PDF" class="shrink-0 flex items-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-bold bg-ink-800 text-paper border border-ink-700 hover:bg-ink-700 transition-colors">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"></path></svg>
             <span class="hidden sm:inline">דוח / PDF</span>
+          </button>
+          <a href="guide.html" target="_blank" rel="noopener" aria-label="מדריך למשתמש" class="shrink-0 flex items-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-bold bg-ink-800 text-paper border border-ink-700 hover:bg-ink-700 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            <span class="hidden sm:inline">מדריך</span>
+          </a>
+          <button id="btn-install" type="button" aria-label="שמירה במסך הבית" class="hidden shrink-0 items-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-bold bg-signal-500 text-ink-900 hover:bg-signal-400 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+            <span class="hidden sm:inline">שמירה במסך הבית</span>
+          </button>
+          <button id="btn-logout" type="button" aria-label="יציאה" title="יציאה" class="shrink-0 flex items-center justify-center w-11 min-h-[44px] rounded-xl bg-ink-800 text-paper border border-ink-700 hover:bg-ink-700 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h11"/></svg>
           </button>
         </div>
       </div>
@@ -935,6 +981,31 @@
     </div>
   </footer>
 
+  <!-- How to save to the home screen (opened by the install button when there is no browser prompt) -->
+  <dialog id="install-dialog" dir="rtl" aria-labelledby="install-dialog-title" class="w-[min(92vw,420px)] rounded-3xl p-0 bg-obsidian-900 text-white shadow-2xl">
+    <div class="p-6">
+      <h2 id="install-dialog-title" class="font-display text-xl font-extrabold">שמירה במסך הבית</h2>
+      <ol data-platform="ios" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+        <li>פתחו את האתר ב-<strong class="text-white">ספארי</strong> (לא מתוך וואטסאפ או אפליקציה אחרת).</li>
+        <li>לחצו על כפתור <strong class="text-white">השיתוף</strong> — הריבוע עם החץ למעלה, בתחתית המסך.</li>
+        <li>גללו ובחרו <strong class="text-white">"הוספה למסך הבית"</strong>.</li>
+        <li>לחצו <strong class="text-white">"הוסף"</strong>. האייקון הצהוב יופיע במסך הבית.</li>
+      </ol>
+      <ol data-platform="android" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+        <li>פתחו את האתר ב-<strong class="text-white">כרום</strong>.</li>
+        <li>לחצו על <strong class="text-white">שלוש הנקודות</strong> בפינה העליונה.</li>
+        <li>בחרו <strong class="text-white">"התקנת אפליקציה"</strong> או <strong class="text-white">"הוספה למסך הבית"</strong>.</li>
+        <li>אשרו. האייקון הצהוב יופיע במסך הבית.</li>
+      </ol>
+      <ol data-platform="desktop" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+        <li>פתחו את האתר ב-<strong class="text-white">כרום</strong> או ב-<strong class="text-white">Edge</strong>.</li>
+        <li>בשורת הכתובת למעלה לחצו על אייקון <strong class="text-white">ההתקנה</strong> (מסך עם חץ), או בתפריט ⋮ בחרו "התקנת דור דרייב".</li>
+        <li>אשרו. האפליקציה תיפתח בחלון משלה ותופיע בתפריט התחל ובשולחן העבודה.</li>
+      </ol>
+      <p class="text-xs text-slate-400 mt-4">הנתונים נשארים במכשיר הזה. פרטים נוספים ב<a href="guide.html#install" target="_blank" rel="noopener" class="font-bold text-limePulse-400 underline underline-offset-4">מדריך</a>.</p>
+      <button id="install-dialog-close" type="button" class="w-full mt-5 min-h-[44px] rounded-xl bg-ink-900 text-paper font-bold hover:bg-ink-800">הבנתי</button>
+    </div>
+  </dialog>
   <!-- Print-only report (filled by js/report.js before printing) -->
   <div id="print-report" dir="rtl"></div>
 
@@ -951,6 +1022,8 @@
   <script src="js/persistence.js"></script>
   <script src="js/plan-vs-actual.js"></script>
   <script src="js/report.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/install.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -14,6 +14,8 @@ window.addEventListener('DOMContentLoaded', () => {
   bindSimulatorInputs();
   bindTrackerForm();
   bindBackupControls();
+  bindAuth();
+  bindInstall();
   document.getElementById('btn-print-report').addEventListener('click', printReport);
   loadChecklist();
   loadPayments();
