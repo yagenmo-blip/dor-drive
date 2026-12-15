@@ -8,12 +8,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Restore saved simulator settings first, before anything renders (and re-saves) state
   const hadSavedSim = loadSimState();
+  loadBudgetOrMigrate(); // income/expense items + setup costs (budget.js)
 
   initCharts();
   initPlanVsActualChart();
   bindSimulatorInputs();
   bindTrackerForm();
   bindBackupControls();
+  bindBudget();
   bindAuth();
   bindInstall();
   document.getElementById('btn-print-report').addEventListener('click', printReport);

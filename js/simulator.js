@@ -40,18 +40,14 @@ function setCarLoanTerm(term) {
  */
 function syncSlidersFromState() {
   document.getElementById('slider-dad-loan').value = state.dadLoan;
-  document.getElementById('slider-car-loan').value = state.carLoan;
   document.getElementById('slider-car-rate').value = state.carLoanRate;
   document.getElementById('slider-dad').value = state.dadTarget;
   document.getElementById('slider-lessons').value = state.monthlyLessons;
   document.getElementById('slider-price').value = state.lessonPrice;
   document.getElementById('slider-tests').value = state.monthlyTests;
   document.getElementById('slider-salary').value = state.salaryTarget;
-  document.getElementById('slider-insurance').value = state.annualInsurance;
   document.getElementById('slider-fuel-lesson').value = state.fuelPerLesson;
-  document.getElementById('slider-other-opex').value = state.otherFixedOpex;
   document.getElementById('slider-car-sale').value = state.carSale;
-  document.getElementById('slider-vat-refund').value = state.vatRefund;
   setRepaymentMode(state.repaymentMode);
   setCarLoanTerm(state.carLoanTerm);
 }
@@ -61,7 +57,6 @@ function applyPreset(presetKey) {
 
   if (presetKey === 'rav4') {
     state.dadLoan = 100000;
-    state.carLoan = 86441;
     state.carLoanRate = 7.5;
     state.repaymentMode = 'spitzer';
     state.carLoanTerm = 48;
@@ -69,35 +64,26 @@ function applyPreset(presetKey) {
     state.monthlyLessons = 138;
     state.lessonPrice = 220;
     state.monthlyTests = 4;
-    state.annualInsurance = 11400;
     state.fuelPerLesson = 10.0;
-    state.otherFixedOpex = 550;
     state.salaryTarget = 12500;
     state.carSale = 30000;
-    state.vatRefund = 33559;
   } else if (presetKey === 'realistic') {
     state.monthlyLessons = 138;
     state.lessonPrice = 220;
     state.monthlyTests = 4;
-    state.annualInsurance = 11400;
     state.fuelPerLesson = 10.0;
-    state.otherFixedOpex = 550;
     state.salaryTarget = 12500;
   } else if (presetKey === 'negative') {
     state.monthlyLessons = 95;
     state.lessonPrice = 220;
     state.monthlyTests = 4;
-    state.annualInsurance = 11400;
     state.fuelPerLesson = 10.0;
-    state.otherFixedOpex = 550;
     state.salaryTarget = 12500;
   } else if (presetKey === 'stress') {
     state.monthlyLessons = 182;
     state.lessonPrice = 220;
     state.monthlyTests = 4;
-    state.annualInsurance = 11400;
     state.fuelPerLesson = 10.0;
-    state.otherFixedOpex = 550;
     state.salaryTarget = 12500;
   }
 
@@ -108,18 +94,14 @@ function applyPreset(presetKey) {
 function bindSimulatorInputs() {
   const bindings = [
     ['slider-dad-loan', 'dadLoan'],
-    ['slider-car-loan', 'carLoan'],
     ['slider-car-rate', 'carLoanRate'],
     ['slider-dad', 'dadTarget'],
     ['slider-lessons', 'monthlyLessons'],
     ['slider-price', 'lessonPrice'],
     ['slider-tests', 'monthlyTests'],
     ['slider-salary', 'salaryTarget'],
-    ['slider-insurance', 'annualInsurance'],
     ['slider-fuel-lesson', 'fuelPerLesson'],
-    ['slider-other-opex', 'otherFixedOpex'],
-    ['slider-car-sale', 'carSale'],
-    ['slider-vat-refund', 'vatRefund']
+    ['slider-car-sale', 'carSale']
   ];
 
   bindings.forEach(([id, key]) => {
@@ -133,6 +115,6 @@ function bindSimulatorInputs() {
 
   document.getElementById('btn-reset-sim').addEventListener('click', () => {
     applyPreset('rav4');
-    showToast('הסימולטור אופס לתוכנית RAV4 מפוצלת (100K אבא + 86.4K חברת רכב)', 'info');
+    showToast('הסימולטור אופס לתוכנית RAV4. סעיפי ההכנסות וההוצאות לא השתנו.', 'info');
   });
 }

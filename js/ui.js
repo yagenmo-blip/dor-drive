@@ -72,6 +72,7 @@ function updateUI() {
   document.getElementById('val-other-opex').textContent = fmtNumber(state.otherFixedOpex);
   document.getElementById('val-car-sale').textContent = fmtNumber(state.carSale);
   document.getElementById('val-vat-refund').textContent = fmtNumber(state.vatRefund);
+  updateBudgetSummary(calc);
 
   // Preset Highlighting
   ['rav4', 'realistic', 'negative', 'stress'].forEach(key => {
@@ -180,7 +181,7 @@ function renderScheduleTable(schedule) {
     return `
       <tr class="${rowClass}">
         <td class="py-2.5 px-3 text-slate-500 text-xs">${row.index}</td>
-        <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${row.label}</td>
+        <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${row.label}${row.events && row.events.length ? `<div class="text-[11px] font-normal text-amber-300 whitespace-normal max-w-[14rem]">${row.events.map(escapeHtml).join('<br>')}</div>` : ''}</td>
         <td class="py-2.5 px-3 font-bold text-electricCyan-400">${row.carPayment > 0 ? fmtCurrency(row.carPayment) : '—'}</td>
         <td class="py-2.5 px-3 text-amber-300/90">${row.carInterest > 0 ? fmtCurrency(row.carInterest) : '—'}</td>
         <td class="py-2.5 px-3 font-semibold ${row.carClosing === 0 && idx > 1 ? 'text-electricCyan-300' : 'text-slate-300'}">${fmtCurrency(row.carClosing)}</td>

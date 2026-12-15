@@ -64,9 +64,10 @@ function buildPrintReport() {
         <table class="pr-table">
           ${row(`הכנסה ברוטו (${state.monthlyLessons} שיעורים × ${state.lessonPrice} ₪ + ${state.monthlyTests} טסטים)`, fmtCurrency(calc.gross))}
           ${row('מע״מ נטו', `-${fmtCurrency(calc.vatNet)}`)}
-          ${row('ביטוח רכב', `-${fmtCurrency(calc.monthlyInsurance)}`)}
+          ${calc.extraIncome ? row('מתוכה הכנסות נוספות', fmtCurrency(calc.extraIncome)) : ''}
+          ${row('ביטוח', `-${fmtCurrency(calc.monthlyInsurance)}`)}
           ${row('דלק', `-${fmtCurrency(calc.monthlyFuel)}`)}
-          ${row('טיפולים, צמיגים ורו״ח', `-${fmtCurrency(calc.monthlyOtherOpex)}`)}
+          ${row('הוצאות קבועות נוספות', `-${fmtCurrency(calc.monthlyOtherOpex)}`)}
           ${row('מס הכנסה וב״ל', `-${fmtCurrency(calc.taxAndBL)}`)}
           ${row('<strong>הכנסה נטו</strong>', `<strong>${fmtCurrency(calc.netIncome)}</strong> (${calc.marginPct.toFixed(1)}%)`)}
         </table>
@@ -76,6 +77,25 @@ function buildPrintReport() {
           ${row('החזר לחברת הרכב', fmtCurrency(calc.initialCarMonthly))}
           ${row('החזר לאבא', fmtCurrency(calc.initialDadMonthly))}
           ${row('רזרבה בעסק', fmtCurrency(calc.monthlyReserveBase))}
+        </table>
+      </div>
+    </section>
+
+    <section class="pr-grid">
+      <div>
+        <h2>עלות הקמה</h2>
+        <table class="pr-table">
+          ${budget.setup.map(s => row(escapeHtml(s.name) + (s.vat ? ' (מע״מ מוחזר)' : ''), fmtCurrency(s.amount))).join('')}
+          ${row('<strong>סה״כ</strong>', `<strong>${fmtCurrency(state.setupTotal)}</strong>`)}
+        </table>
+      </div>
+      <div>
+        <h2>סעיפי הכנסה והוצאה</h2>
+        <table class="pr-table">
+          ${budget.items.map(it => row(
+            `${escapeHtml(it.name)} <span class="pr-sub">(${FREQ_LABELS[it.freq]}, ${itemDatesText(it)})</span>`,
+            `${it.kind === 'income' ? '+' : '-'}${fmtCurrency(it.amount)}`
+          )).join('') || row('אין סעיפים', '')}
         </table>
       </div>
     </section>

@@ -115,10 +115,11 @@
         </div>
       </div>
 
-      <!-- 4-Tab Navigation Bar (classes mirrored in switchTab, js/utils.js) -->
+      <!-- 5-Tab Navigation Bar (classes mirrored in switchTab, js/utils.js) -->
       <nav class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-1 pb-4" aria-label="ניווט ראשי">
         <button data-tab="overview" class="nav-tab active flex items-center px-5 min-h-[44px] rounded-full text-sm font-bold whitespace-nowrap transition-colors bg-signal-500 text-ink-900">סקירה ונתוני בסיס</button>
         <button data-tab="simulator" class="nav-tab flex items-center px-5 min-h-[44px] rounded-full text-sm font-medium whitespace-nowrap transition-colors border border-ink-700 text-paper hover:bg-ink-800">סימולטור</button>
+        <button data-tab="budget" class="nav-tab flex items-center px-5 min-h-[44px] rounded-full text-sm font-medium whitespace-nowrap transition-colors border border-ink-700 text-paper hover:bg-ink-800">הכנסות והוצאות</button>
         <button data-tab="schedule" class="nav-tab flex items-center px-5 min-h-[44px] rounded-full text-sm font-medium whitespace-nowrap transition-colors border border-ink-700 text-paper hover:bg-ink-800">לוח סילוקין</button>
         <button data-tab="tracker" class="nav-tab flex items-center px-5 min-h-[44px] rounded-full text-sm font-medium whitespace-nowrap transition-colors border border-ink-700 text-paper hover:bg-ink-800">לו״ז הקמה ומעקב</button>
       </nav>
@@ -161,8 +162,8 @@
             <span class="w-9 h-9 rounded-xl bg-electricCyan-500/15 text-electricCyan-400 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg></span>
           </div>
           <div class="text-lg font-extrabold text-white">Toyota RAV4 / קורולה קרוס</div>
-          <div class="text-xs font-bold text-electricCyan-400 mt-0.5">250,000 ₪ תקציב הקמה כולל</div>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">רכב 220,000 ₪ + 30,000 ₪ דוושות, מראות, מצלמות "ברוש" וביטוח.</p>
+          <div class="text-xs font-bold text-electricCyan-400 mt-0.5"><span id="ov-setup-total">250,000 ₪</span> תקציב הקמה כולל</div>
+          <p id="ov-setup-list" class="text-xs text-slate-400 mt-2 leading-relaxed">רכב 220,000 ₪ + 30,000 ₪ דוושות, מראות, מצלמות "ברוש" וביטוח.</p>
         </div>
 
         <div class="bg-obsidian-900 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition-colors">
@@ -171,8 +172,8 @@
             <span class="w-9 h-9 rounded-xl bg-limePulse-500/15 text-limePulse-500 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18M12 3l9 5H3z"/></svg></span>
           </div>
           <div id="ov-total-loans-card" class="text-2xl font-black text-white">186,441 ₪</div>
-          <div class="text-xs font-bold text-limePulse-500 mt-0.5">100K אבא (0%) + 86.4K חברת רכב</div>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">לאחר החזר גישור של 33,559 ₪ מע״מ + 30,000 ₪ מכירת רכב.</p>
+          <div id="ov-loans-split" class="text-xs font-bold text-limePulse-500 mt-0.5">100K אבא (0%) + 86.4K חברת רכב</div>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">לאחר החזר גישור של <span id="ov-bridge-vat">33,559 ₪</span> מע״מ + <span id="ov-bridge-sale">30,000 ₪</span> מכירת רכב.</p>
         </div>
 
         <div class="bg-obsidian-900 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition-colors">
@@ -200,7 +201,7 @@
       <div class="bg-obsidian-900 rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <span class="text-xs font-extrabold text-obsidian-950 bg-limePulse-500 px-3 py-1 rounded-full">מבנה הון ומימון • סה״כ תקציב 250,000 ₪</span>
+            <span class="text-xs font-extrabold text-obsidian-950 bg-limePulse-500 px-3 py-1 rounded-full">מבנה הון ומימון • סה״כ תקציב <span id="ov-capital-total">250,000 ₪</span></span>
             <h3 class="text-xl font-black text-white mt-2.5">הרכב מקורות המימון: הלוואה מאבא + הלוואת חברת הרכב + החזרי גישור</h3>
             <p class="text-sm text-slate-400 mt-1">הסכומים מתעדכנים אוטומטית בהתאם להגדרות שלך בסימולטור.</p>
           </div>
@@ -297,7 +298,7 @@
               <span class="font-extrabold text-white text-sm">תרחיש ריאלי PDF</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-limePulse-400">6/יום • 138</span>
             </div>
-            <div class="text-xs text-slate-400">ביטוח 11,400 ₪/שנה (950 ₪/חודש)</div>
+            <div class="text-xs text-slate-400">ביטוח <span class="preset-ins-text">11,400 ₪/שנה (950 ₪/חודש)</span></div>
             <div class="text-[11px] text-slate-300 mt-1">דלק משתנה: 1,380 ₪/חודש</div>
           </button>
 
@@ -350,12 +351,13 @@
             </div>
 
             <!-- Car Finance Company Loan Slider -->
-            <div>
-              <div class="flex justify-between items-center text-xs font-bold mb-1">
-                <label for="slider-car-loan" class="text-slate-200">הלוואה מחברת הרכב / בנק</label>
+            <div class="rounded-xl border border-electricCyan-500/30 bg-electricCyan-500/5 p-3">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-slate-200">הלוואה מחברת הרכב / בנק</span>
                 <span class="text-electricCyan-400 font-extrabold"><span id="val-car-loan">86,441</span> ₪</span>
               </div>
-              <input id="slider-car-loan" type="range" min="0" max="200000" step="1000" value="86441" class="w-full slider-cyan" />
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">מחושב אוטומטית: עלות הקמה <strong id="sim-setup-total" class="text-slate-200">250,000 ₪</strong> פחות ההלוואה מאבא, מכירת הרכב הישן והחזר המע״מ.</p>
+              <button type="button" data-goto-tab="budget" data-goto-anchor="setup-card" class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-electricCyan-400 hover:underline min-h-[32px]">עריכת עלות הרכב והציוד ←</button>
             </div>
 
             <!-- Car Loan Market Interest Rate Slider -->
@@ -453,21 +455,17 @@
           <!-- Group 3: Dedicated Vehicle Insurance & Dynamic Fuel Controls -->
           <div class="bg-obsidian-950/90 rounded-2xl p-4 border border-slate-800 space-y-3.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-electricCyan-400">3. הוצאות רכב: ביטוח מול דלק</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-electricCyan-400">3. הוצאות שוטפות: ביטוח, דלק ועוד</span>
               <span class="text-[11px] text-slate-400">חישוב מופרד</span>
             </div>
 
-            <!-- Annual Car Insurance (Fixed) -->
-            <div>
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <label for="slider-insurance" class="text-slate-200">ביטוח רכב שנתי (חובה + מקיף להוראה)</label>
-                <span class="text-electricCyan-400 font-extrabold"><span id="val-annual-ins">11,400</span> ₪/שנה</span>
-              </div>
-              <input id="slider-insurance" type="range" min="8000" max="18000" step="200" value="11400" class="w-full slider-cyan" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>הוצאה קבועה (ללא תלות בשיעורים)</span>
-                <span class="text-electricCyan-300 font-bold">= <span id="val-monthly-ins">950</span> ₪/חודש</span>
-              </div>
+            <!-- Items summary (managed in the "income & expenses" tab) -->
+            <div class="rounded-xl border border-slate-800 bg-obsidian-900 p-3 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-300">ביטוח</span><span class="font-extrabold text-electricCyan-400"><span id="val-monthly-ins">950</span> ₪/חודש <span class="font-normal text-slate-400">(<span id="val-annual-ins">11,400</span> ₪/שנה)</span></span></div>
+              <div class="flex justify-between"><span class="text-slate-300">הוצאות קבועות נוספות</span><span class="font-extrabold text-slate-200"><span id="val-other-opex">550</span> ₪/חודש</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">הכנסות נוספות</span><span class="font-extrabold text-limePulse-500"><span id="val-extra-income">0</span> ₪/חודש</span></div>
+              <p class="text-[11px] text-slate-400 leading-relaxed pt-1">הסכומים נלקחים מרשימת ההכנסות וההוצאות שלך. הוצאה שנתית או רבעונית נפרסת לפי חודשים.</p>
+              <button type="button" data-goto-tab="budget" class="inline-flex items-center gap-1 font-bold text-limePulse-500 hover:underline min-h-[32px]">ניהול הכנסות והוצאות ←</button>
             </div>
 
             <!-- Fuel Cost per Lesson (Dynamic) -->
@@ -483,14 +481,6 @@
               </div>
             </div>
 
-            <!-- Other Fixed OpEx (Maintenance, Tires, CPA) -->
-            <div>
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <label for="slider-other-opex" class="text-slate-200">טיפולים, צמיגים ורו״ח (חודשי קבוע)</label>
-                <span class="text-slate-200 font-bold"><span id="val-other-opex">550</span> ₪/חודש</span>
-              </div>
-              <input id="slider-other-opex" type="range" min="200" max="1500" step="50" value="550" class="w-full slider-cyan" />
-            </div>
 
             <!-- Stage B Bridge Sliders -->
             <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800/80">
@@ -506,7 +496,7 @@
                   <span class="text-slate-400">החזר מע״מ</span>
                   <span class="text-limePulse-500"><span id="val-vat-refund">33,559</span> ₪</span>
                 </div>
-                <input id="slider-vat-refund" type="range" min="0" max="40000" step="100" value="33559" class="w-full" />
+                <p class="text-[11px] text-slate-400 leading-snug">מחושב מסעיפי ההקמה שמסומנים "מע״מ מוחזר".</p>
               </div>
             </div>
           </div>
@@ -616,7 +606,7 @@
               <!-- Maintenance & CPA Box -->
               <div class="bg-obsidian-950/80 border border-slate-800 rounded-2xl p-4">
                 <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
-                  <span><svg class="inline-block w-4 h-4 me-1.5 align-[-0.2em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>טיפולים, צמיגים ורו״ח</span>
+                  <span><svg class="inline-block w-4 h-4 me-1.5 align-[-0.2em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>הוצאות קבועות נוספות</span>
                 </div>
                 <div id="card-other-monthly" class="text-2xl font-black text-white">550 ₪<span class="text-xs font-normal text-slate-400">/חודש</span></div>
                 <div class="text-xs text-slate-400 mt-1">שנתי: <strong id="card-other-annual">6,600 ₪</strong></div>
@@ -738,6 +728,160 @@
     <!-- =================================================================== -->
     <!-- TAB 3: לוח סילוקין משולב וציר זמן (Combined Amortization + CSV)      -->
     <!-- =================================================================== -->
+    <!-- ===================== TAB: INCOME & EXPENSES ===================== -->
+    <section id="tab-budget" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">הכנסות והוצאות</h2>
+          <p class="text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">כאן קובעים את עלות הרכב ואת כל סעיפי ההכנסה וההוצאה. כל שינוי נכנס מיד לסימולטור, ללוח הסילוקין ולמעקב.</p>
+        </div>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-obsidian-900 rounded-2xl p-4 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">הוצאות קבועות בחודש</div>
+          <div id="bud-kpi-expense" class="text-xl sm:text-2xl font-black text-white mt-1">1,500 ₪</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">בלי דלק (מחושב לפי שיעורים)</div>
+        </div>
+        <div class="bg-obsidian-900 rounded-2xl p-4 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">הכנסות נוספות בחודש</div>
+          <div id="bud-kpi-income" class="text-xl sm:text-2xl font-black text-limePulse-500 mt-1">0 ₪</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">מעבר לשיעורים ולטסטים</div>
+        </div>
+        <div class="bg-obsidian-900 rounded-2xl p-4 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">חד-פעמיים מתוכננים</div>
+          <div id="bud-kpi-once" class="text-xl sm:text-2xl font-black text-white mt-1">0 ₪</div>
+          <div id="bud-kpi-once-sub" class="text-[11px] text-slate-400 mt-0.5">אין סעיפים חד-פעמיים</div>
+        </div>
+        <div class="bg-obsidian-900 rounded-2xl p-4 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">עלות הקמה (רכב וציוד)</div>
+          <div id="bud-kpi-setup" class="text-xl sm:text-2xl font-black text-electricCyan-400 mt-1">250,000 ₪</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">הלוואת רכב: <strong id="bud-kpi-carloan" class="text-slate-200">86,441 ₪</strong></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Add / edit form -->
+        <form id="budget-form" class="lg:col-span-5 bg-obsidian-900 rounded-3xl p-5 sm:p-6 border border-slate-800 shadow-lg space-y-4" novalidate>
+          <div class="flex items-center justify-between">
+            <h3 id="budget-form-title" class="text-lg font-extrabold text-white">הוספת סעיף</h3>
+            <button type="button" id="bud-cancel" class="hidden text-xs font-bold text-slate-400 hover:text-white min-h-[36px] px-2">ביטול עריכה</button>
+          </div>
+
+          <fieldset>
+            <legend class="text-xs font-bold text-slate-300 mb-1.5">סוג</legend>
+            <div class="grid grid-cols-2 gap-2" role="radiogroup">
+              <label class="bud-kind-opt flex items-center justify-center gap-2 min-h-[44px] rounded-xl border-2 cursor-pointer text-sm font-bold">
+                <input type="radio" name="bud-kind" value="expense" class="sr-only" checked /> הוצאה
+              </label>
+              <label class="bud-kind-opt flex items-center justify-center gap-2 min-h-[44px] rounded-xl border-2 cursor-pointer text-sm font-bold">
+                <input type="radio" name="bud-kind" value="income" class="sr-only" /> הכנסה
+              </label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="bud-name" class="block text-xs font-bold text-slate-300 mb-1">שם הסעיף</label>
+            <input id="bud-name" type="text" maxlength="80" required placeholder="למשל: ביטוח מקיף, טסט שנתי, החלפת צמיגים" class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-3 text-sm text-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div id="bud-cat-wrap">
+              <label for="bud-cat" class="block text-xs font-bold text-slate-300 mb-1">קטגוריה</label>
+              <select id="bud-cat" class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-2 text-sm text-white">
+                <option value="insurance">ביטוח</option>
+                <option value="car">רכב ותחזוקה</option>
+                <option value="business">עסק ומשרד</option>
+                <option value="other">אחר</option>
+              </select>
+            </div>
+            <div>
+              <label for="bud-amount" class="block text-xs font-bold text-slate-300 mb-1">סכום (₪)</label>
+              <input id="bud-amount" type="number" inputmode="decimal" min="1" step="any" required placeholder="0" class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-3 text-sm text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label for="bud-freq" class="block text-xs font-bold text-slate-300 mb-1">תדירות</label>
+            <select id="bud-freq" class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-2 text-sm text-white">
+              <option value="monthly">חודשי (כל חודש)</option>
+              <option value="quarterly">רבעוני (כל 3 חודשים)</option>
+              <option value="yearly">שנתי (פעם בשנה)</option>
+              <option value="once">חד-פעמי</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label id="bud-start-label" for="bud-start" class="block text-xs font-bold text-slate-300 mb-1">החל מחודש</label>
+              <input id="bud-start" type="month" min="2027-02" max="2036-12" required class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-2 text-sm text-white" />
+            </div>
+            <div id="bud-end-wrap">
+              <label for="bud-end" class="block text-xs font-bold text-slate-300 mb-1">עד חודש <span class="font-normal text-slate-400">(לא חובה)</span></label>
+              <input id="bud-end" type="month" min="2027-02" max="2036-12" class="w-full min-h-[44px] rounded-xl border border-slate-700 bg-obsidian-950 px-2 text-sm text-white" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-sm text-slate-200 cursor-pointer">
+            <input id="bud-vat" type="checkbox" class="mt-1 w-4 h-4 accent-[#0F766E]" />
+            <span id="bud-vat-label">כולל מע״מ שמותר לקזז (חשבונית מס)</span>
+          </label>
+
+          <div id="bud-preview" class="rounded-xl bg-obsidian-950 border border-slate-800 px-3 py-2 text-xs text-slate-300 min-h-[36px]" aria-live="polite"></div>
+          <p id="bud-error" class="text-sm font-bold text-rose-400 hidden" role="alert"></p>
+
+          <button id="bud-submit" type="submit" class="w-full min-h-[48px] rounded-xl bg-ink-900 text-paper font-extrabold text-sm hover:opacity-90">הוספת הסעיף</button>
+        </form>
+
+        <!-- Items list -->
+        <div class="lg:col-span-7 bg-obsidian-900 rounded-3xl p-5 sm:p-6 border border-slate-800 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-lg font-extrabold text-white">הסעיפים שלי</h3>
+            <span id="bud-count" class="text-xs font-bold text-slate-400"></span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">סעיף שנתי או רבעוני נפרס לחודשים (כמו שמפרישים לו כסף מראש). סעיף חד-פעמי נכנס במלואו בחודש שלו בלוח הסילוקין.</p>
+          <div id="budget-list" class="space-y-5"></div>
+          <div class="mt-5 pt-4 border-t border-slate-800 flex justify-end">
+            <button type="button" id="bud-reset-defaults" class="text-xs font-bold text-slate-400 hover:text-white min-h-[36px] px-2">החזרת הסעיפים לברירת המחדל</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup costs: the car and its equipment -->
+      <div id="setup-card" class="bg-obsidian-900 rounded-3xl p-5 sm:p-6 border border-slate-800 shadow-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+          <h3 class="text-lg font-extrabold text-white">עלות הקמה: הרכב והציוד הנלווה</h3>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-electricCyan-500/15 text-electricCyan-400 border border-electricCyan-500/30 self-start">סה״כ: <span id="setup-total-badge">250,000 ₪</span></span>
+        </div>
+        <p class="text-xs text-slate-400 mb-4 leading-relaxed">כל מה שצריך לשלם כדי לעלות על הכביש. מהסכום הזה מחושבת הלוואת חברת הרכב. בסעיף עם חשבונית מס (כמו הרכב עצמו) מסמנים "מע״מ מוחזר".</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7">
+            <div id="setup-list" class="space-y-2"></div>
+            <button type="button" id="setup-add" class="mt-3 inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border-2 border-dashed border-slate-700 text-sm font-bold text-slate-300 hover:border-slate-600 hover:text-white">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              הוספת סעיף הקמה
+            </button>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-obsidian-950/90 border border-slate-800 p-4 text-sm space-y-2">
+              <div class="flex justify-between"><span class="text-slate-300">סה״כ עלות הקמה</span><strong id="setup-sum-total" class="text-white">250,000 ₪</strong></div>
+              <div class="flex justify-between"><span class="text-slate-300">פחות הלוואה מאבא</span><span id="setup-sum-dad" class="font-bold text-limePulse-500">-100,000 ₪</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">פחות מכירת הרכב הישן</span><span id="setup-sum-sale" class="font-bold text-slate-200">-30,000 ₪</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">פחות החזר מע״מ</span><span id="setup-sum-vat" class="font-bold text-slate-200">-33,559 ₪</span></div>
+              <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                <span class="font-extrabold text-white">= הלוואה מחברת הרכב</span>
+                <strong id="setup-sum-loan" class="text-lg font-black text-electricCyan-400">86,441 ₪</strong>
+              </div>
+              <p id="setup-sum-note" class="text-[11px] text-slate-400 leading-relaxed">את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-schedule" class="tab-panel space-y-6">
       <!-- Top Payoff KPIs -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1014,12 +1158,14 @@
   <!-- =================================================================== -->
   <script src="js/constants.js"></script>
   <script src="js/utils.js"></script>
+  <script src="js/budget.js"></script>
   <script src="js/calculations.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/tracker.js"></script>
   <script src="js/persistence.js"></script>
+  <script src="js/budget-ui.js"></script>
   <script src="js/plan-vs-actual.js"></script>
   <script src="js/report.js"></script>
   <script src="js/auth.js"></script>

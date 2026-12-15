@@ -6,9 +6,10 @@ const BACKUP_VERSION = 1;
 
 // Simulator fields that are saved and restored (everything except checklist/payments)
 const SIM_KEYS = [
-  'activePreset', 'dadLoan', 'carLoan', 'carLoanRate', 'repaymentMode', 'carLoanTerm',
-  'dadTarget', 'monthlyLessons', 'lessonPrice', 'monthlyTests', 'annualInsurance',
-  'fuelPerLesson', 'otherFixedOpex', 'salaryTarget', 'carSale', 'vatRefund'
+  'activePreset', 'dadLoan', 'carLoanRate', 'repaymentMode', 'carLoanTerm',
+  'dadTarget', 'monthlyLessons', 'lessonPrice', 'monthlyTests',
+  'fuelPerLesson', 'salaryTarget', 'carSale'
+  // carLoan, vatRefund, insurance and other expenses are calculated from the lists in budget.js
 ];
 
 function getSimSnapshot() {
@@ -60,6 +61,7 @@ function exportBackupJSON() {
       version: BACKUP_VERSION,
       exportedAt: new Date().toISOString(),
       simulator: getSimSnapshot(),
+      budget,
       checklist: state.checklist,
       payments: state.payments
     };
@@ -102,6 +104,8 @@ function importBackupFile(file) {
       }
 
       if (data.simulator) applySimSnapshot(data.simulator);
+      if (data.budget) applyBudgetData(data.budget);
+      else migrateBudgetFromSim(data.simulator);
 
       const checklist = {};
       if (data.checklist && typeof data.checklist === 'object') {
@@ -120,6 +124,10 @@ function importBackupFile(file) {
 
       saveChecklist();
       savePayments();
+      saveBudget();
+      resetBudgetForm();
+      renderBudgetList();
+      renderSetupList();
       renderChecklist();
       syncSlidersFromState(); // re-renders everything and saves sim state
       showToast(`הגיבוי שוחזר: ${state.payments.length} תשלומים`);

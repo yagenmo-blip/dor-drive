@@ -9,45 +9,28 @@ function calcSpitzerPayment(principal, annualRatePct, months) {
 }
 
 /**
- * Core Financial Calculation Engine
- * Models Split Financing (Dad 0% + Car Finance Co. at Market Rate) + Separated Insurance & Fuel
+ * One month of business P&L and net routing.
+ * b = budgetForMonth(...) totals of the user's income/expense items for that month.
  */
-function calculateFinancials() {
-  const {
-    dadLoan,
-    carLoan,
-    carLoanRate,
-    repaymentMode,
-    carLoanTerm,
-    dadTarget,
-    monthlyLessons,
-    lessonPrice,
-    monthlyTests,
-    annualInsurance,
-    fuelPerLesson,
-    otherFixedOpex,
-    salaryTarget,
-    carSale,
-    vatRefund
-  } = state;
+function calcMonthPnL(b) {
+  const { monthlyLessons, lessonPrice, monthlyTests, fuelPerLesson, salaryTarget, dadTarget } = state;
 
-  const dailyAvg = monthlyLessons / WORKING_DAYS_PER_MONTH;
-
-  // 1. Gross Revenue (Lessons + Tests)
+  // 1. Gross Revenue (Lessons + Tests + extra income items)
   const lessonsRev = monthlyLessons * lessonPrice;
   const testsRev = monthlyTests * TEST_PRICE;
-  const gross = lessonsRev + testsRev;
+  const extraIncome = Math.round(b.income);
+  const gross = lessonsRev + testsRev + extraIncome;
 
-  // 2. Separated Vehicle & Operating Expenses
-  const monthlyInsurance = Math.round(annualInsurance / 12);
+  // 2. Expenses: fuel scales with lessons, the rest comes from the items list
+  const monthlyInsurance = Math.round(b.insurance);
   const monthlyFuel = Math.round(monthlyLessons * fuelPerLesson);
-  const monthlyOtherOpex = Math.round(otherFixedOpex);
+  const monthlyOtherOpex = Math.round(b.otherOpex);
   const fixedOpexSum = monthlyInsurance + monthlyOtherOpex;
-  const totalOpex = monthlyInsurance + monthlyFuel + monthlyOtherOpex;
+  const totalOpex = fixedOpexSum + monthlyFuel;
 
-  // 3. Net VAT to State (18% output VAT minus input VAT on fuel & deductible maintenance; 0 VAT on insurance)
-  const outputVat = gross * 18 / 118;
-  const inputVat = (monthlyFuel + monthlyOtherOpex * 0.7) * 18 / 118;
+  // 3. Net VAT (18% output VAT on lessons, tests and VAT-able income, minus input VAT on fuel + VAT-deductible items)
+  const outputVat = (lessonsRev + testsRev + b.incomeVat) * VAT_RATE / (100 + VAT_RATE);
+  const inputVat = (monthlyFuel + b.vatDeductible) * VAT_RATE / (100 + VAT_RATE);
   const vatNet = Math.max(0, Math.round(outputVat - inputVat));
 
   // 4. Progressive Israeli Income Tax + Bituach Leumi
@@ -61,14 +44,46 @@ function calculateFinancials() {
     taxAndBL = Math.round(3950 + (taxableProfit - 24780) * 0.31);
   }
 
-  // 5. Net Business Profit
-  const netIncome = Math.max(0, gross - vatNet - totalOpex - taxAndBL);
+  // 5. Net Business Profit (a loss month, e.g. a big one-time expense, is covered by the reserve)
+  const netRaw = gross - vatNet - totalOpex - taxAndBL;
+  const netIncome = Math.max(0, netRaw);
 
-  // 6. Stage D Net Routing (Protected Salary -> Combined Debt Budget -> Business Reserve)
+  // 6. Net Routing (Protected Salary -> Combined Debt Budget -> Business Reserve)
   const actualSalary = Math.min(netIncome, salaryTarget);
   const afterSalary = Math.max(0, netIncome - actualSalary);
   const availableDebtBudget = Math.min(afterSalary, dadTarget);
-  const monthlyReserveBase = Math.max(0, afterSalary - availableDebtBudget);
+  const monthlyReserveBase = afterSalary - availableDebtBudget + Math.min(0, netRaw);
+
+  return {
+    gross, extraIncome, monthlyInsurance, monthlyFuel, monthlyOtherOpex, fixedOpexSum, totalOpex,
+    vatNet, taxAndBL, netIncome, actualSalary, availableDebtBudget, monthlyReserveBase
+  };
+}
+
+/**
+ * Core Financial Calculation Engine
+ * Models Split Financing (Dad 0% + Car Finance Co. at Market Rate) + the user's income/expense items
+ */
+function calculateFinancials() {
+  // Car loan, VAT refund, insurance and other expenses come from the user's lists (budget.js)
+  syncBudgetToState();
+
+  const {
+    dadLoan,
+    carLoan,
+    carLoanRate,
+    repaymentMode,
+    carLoanTerm,
+    monthlyLessons,
+    carSale,
+    vatRefund
+  } = state;
+
+  const dailyAvg = monthlyLessons / WORKING_DAYS_PER_MONTH;
+
+  // Typical month (recurring items only) — drives the simulator cards and the headline numbers
+  const steady = calcMonthPnL(budgetForMonth(STEADY_YM, false));
+  const { availableDebtBudget } = steady;
 
   // 7. Split Monthly Debt Allocation (Month 1 Steady-State Breakdown)
   const spitzerMonthly = calcSpitzerPayment(carLoan, carLoanRate, carLoanTerm);
@@ -96,31 +111,23 @@ function calculateFinancials() {
   let carClosed = carLoan === 0;
   let dadClosed = dadLoan === 0;
 
-  // Introductory setup/bridge rows (Feb & Mar 2027)
-  schedule.push({
-    index: 1,
-    label: 'פברואר 2027 (השקה)',
-    ym: '2027-02',
-    carPayment: 0,
-    carInterest: 0,
-    carClosing: remCar,
-    dadPayment: 0,
-    dadClosing: remDad,
-    reserveAdded: 0,
-    cumulativeReserve: 0
-  });
-
-  schedule.push({
-    index: 2,
-    label: 'מרץ 2027 (קיזוז גישור)',
-    ym: '2027-03',
-    carPayment: 0,
-    carInterest: 0,
-    carClosing: remCar,
-    dadPayment: 0,
-    dadClosing: remDad,
-    reserveAdded: 0,
-    cumulativeReserve: 0
+  // Introductory setup/bridge rows (Feb & Mar 2027): no lessons yet, only one-time items of those months
+  [['2027-02', 'פברואר 2027 (השקה)'], ['2027-03', 'מרץ 2027 (קיזוז גישור)']].forEach(([ym, label], i) => {
+    const once = onceItemsIn(ym);
+    cumulativeReserve += once.net;
+    schedule.push({
+      index: i + 1,
+      label,
+      ym,
+      carPayment: 0,
+      carInterest: 0,
+      carClosing: remCar,
+      dadPayment: 0,
+      dadClosing: remDad,
+      reserveAdded: once.net,
+      cumulativeReserve,
+      events: once.events
+    });
   });
 
   let monthOffset = 3; // April 2027 = index 3 of 2027
@@ -133,8 +140,13 @@ function calculateFinancials() {
     const mIdx = monthOffset % 12;
     const yVal = startYear + Math.floor(monthOffset / 12);
     const dateStr = `${HEBREW_MONTHS[mIdx]} ${yVal}`;
+    const ym = `${yVal}-${String(mIdx + 1).padStart(2, '0')}`;
 
-    let budget = availableDebtBudget;
+    // This month's own P&L: items that started/ended and one-time items change what is left for the debts
+    const monthItems = budgetForMonth(ym, true);
+    const month = calcMonthPnL(monthItems);
+
+    let debtLeft = month.availableDebtBudget;
     let carInterestThisMonth = 0;
     let carPayThisMonth = 0;
     let dadPayThisMonth = 0;
@@ -146,16 +158,18 @@ function calculateFinancials() {
 
       if (repaymentMode === 'spitzer') {
         const targetCarPay = Math.min(totalCarPayoffNeeded, spitzerMonthly);
-        carPayThisMonth = Math.min(budget, targetCarPay);
+        carPayThisMonth = Math.min(debtLeft, targetCarPay);
       } else {
         // Avalanche mode: throw entire debt budget at high-interest car loan
-        carPayThisMonth = Math.min(budget, totalCarPayoffNeeded);
+        carPayThisMonth = Math.min(debtLeft, totalCarPayoffNeeded);
       }
 
       const principalPaid = Math.max(0, carPayThisMonth - carInterestThisMonth);
       remCar = Math.max(0, remCar - principalPaid);
       totalCarInterestPaid += Math.min(carPayThisMonth, carInterestThisMonth);
-      budget = Math.max(0, budget - carPayThisMonth);
+      // Interest not covered this month is added to the balance
+      if (carPayThisMonth < carInterestThisMonth) remCar += carInterestThisMonth - carPayThisMonth;
+      debtLeft = Math.max(0, debtLeft - carPayThisMonth);
 
       if (!carClosed && remCar <= 0.5) {
         remCar = 0;
@@ -165,10 +179,10 @@ function calculateFinancials() {
     }
 
     // Step B: Service Father's 0% Loan with remaining monthly debt budget
-    if (remDad > 0.5 && budget > 0) {
-      dadPayThisMonth = Math.min(remDad, budget);
+    if (remDad > 0.5 && debtLeft > 0) {
+      dadPayThisMonth = Math.min(remDad, debtLeft);
       remDad = Math.max(0, remDad - dadPayThisMonth);
-      budget = Math.max(0, budget - dadPayThisMonth);
+      debtLeft = Math.max(0, debtLeft - dadPayThisMonth);
 
       if (!dadClosed && remDad <= 0.5) {
         remDad = 0;
@@ -178,20 +192,21 @@ function calculateFinancials() {
     }
 
     // Any unused debt budget after loans finish flows straight into business reserve
-    const reserveThisMonth = monthlyReserveBase + budget;
+    const reserveThisMonth = month.monthlyReserveBase + debtLeft;
     cumulativeReserve += reserveThisMonth;
 
     schedule.push({
       index: activeMonths + 2,
       label: dateStr,
-      ym: `${yVal}-${String(mIdx + 1).padStart(2, '0')}`,
+      ym,
       carPayment: carPayThisMonth,
       carInterest: carInterestThisMonth,
       carClosing: remCar,
       dadPayment: dadPayThisMonth,
       dadClosing: remDad,
       reserveAdded: reserveThisMonth,
-      cumulativeReserve
+      cumulativeReserve,
+      events: monthItems.events
     });
 
     monthOffset++;
@@ -215,21 +230,11 @@ function calculateFinancials() {
   return {
     scenarioName,
     dailyAvg,
-    gross,
-    monthlyInsurance,
-    monthlyFuel,
-    monthlyOtherOpex,
-    fixedOpexSum,
-    totalOpex,
-    vatNet,
-    taxAndBL,
-    netIncome,
-    marginPct: gross > 0 ? (netIncome / gross) * 100 : 0,
-    actualSalary,
-    availableDebtBudget,
+    ...steady,
+    marginPct: steady.gross > 0 ? (steady.netIncome / steady.gross) * 100 : 0,
     initialCarMonthly,
     initialDadMonthly,
-    monthlyReserveBase,
+    setupTotal: state.setupTotal,
     totalPrincipal,
     bridgeTotal,
     totalCarInterestPaid,
