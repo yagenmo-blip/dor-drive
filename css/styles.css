@@ -1,0 +1,110 @@
+body {
+  font-family: 'Heebo', 'Assistant', sans-serif;
+  background-color: #F5F3EE;
+  color: #17212B;
+}
+
+h1, h2, h3, .font-display, .font-black {
+  font-family: 'Rubik', 'Heebo', sans-serif;
+}
+
+/* Custom Dark Fintech Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  background: #E6E2D9;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0F766E;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 10px rgba(15, 118, 110, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #115E59;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0F766E;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 10px rgba(15, 118, 110, 0.35);
+  cursor: pointer;
+}
+
+/* Cyan slider variant for insurance/fixed controls */
+input[type="range"].slider-cyan::-webkit-slider-thumb {
+  background: #C2410C;
+  box-shadow: 0 0 10px rgba(194, 65, 12, 0.35);
+}
+input[type="range"].slider-cyan::-moz-range-thumb {
+  background: #C2410C;
+  box-shadow: 0 0 10px rgba(194, 65, 12, 0.35);
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =================================================================== */
+/* Print / PDF report — only #print-report is printed, in light colors  */
+/* =================================================================== */
+#print-report { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff !important; color: #0F172A !important; }
+  body > *:not(#print-report) { display: none !important; }
+  #print-report { display: block; font-size: 11px; line-height: 1.45; }
+
+  #print-report h1 { font-size: 18px; font-weight: 900; margin: 0; }
+  #print-report h2 { font-size: 13px; font-weight: 800; margin: 14px 0 6px; border-bottom: 2px solid #F5B700; padding-bottom: 2px; }
+  #print-report .pr-sub { color: #475569; font-size: 10.5px; margin-top: 4px; }
+  #print-report .pr-head { border-bottom: 3px solid #0F172A; padding-bottom: 8px; margin-bottom: 10px; }
+
+  #print-report .pr-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #print-report .pr-kpis div { border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px 8px; }
+  #print-report .pr-kpis span { display: block; color: #475569; font-size: 10px; }
+  #print-report .pr-kpis strong { font-size: 14px; font-weight: 900; }
+
+  #print-report .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #print-report .pr-table { width: 100%; border-collapse: collapse; }
+  #print-report .pr-table td, #print-report .pr-table th { border-bottom: 1px solid #E2E8F0; padding: 3px 4px; text-align: right; }
+  #print-report .pr-table th { background: #F1F5F9; font-weight: 800; }
+  #print-report .num { text-align: left !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #print-report .pr-schedule { font-size: 9.5px; }
+  #print-report .pr-schedule tr { break-inside: avoid; }
+  #print-report .pr-break { break-before: page; }
+}
