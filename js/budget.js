@@ -3,8 +3,10 @@
  *
  * Two lists the user controls:
  *  - budget.setup : one-time setup costs at purchase (car price, pedals, cameras...).
- *                   Their total sets how much must be borrowed from the car company:
- *                   carLoan = setup total - dad loan - old car sale - VAT refund (VAT of items marked "vat").
+ *                   Their total sets how much is needed from the bank:
+ *                   carLoanNeeded = setup total - dad loan - old car sale - VAT refund (VAT of items marked "vat").
+ *                   The actual bank loan (state.carLoan) is set by the user; the difference
+ *                   (financingGap) goes into / comes out of the business reserve at launch.
  *  - budget.items : running income / expense line items. Each has a frequency
  *                   (once / monthly / quarterly / yearly), a start month and an optional end month.
  *
@@ -172,7 +174,9 @@ function syncBudgetToState() {
   const typical = budgetForMonth(STEADY_YM, false);
   state.setupTotal = s.total;
   state.vatRefund = s.vatRefund;
-  state.carLoan = Math.max(0, Math.round(s.total - state.dadLoan - state.carSale - s.vatRefund));
+  state.carLoanNeeded = Math.max(0, Math.round(s.total - state.dadLoan - state.carSale - s.vatRefund));
+  // + money left after paying for the setup, − setup cost the financing does not cover
+  state.financingGap = Math.round(state.dadLoan + state.carLoan + state.carSale + s.vatRefund - s.total);
   state.annualInsurance = Math.round(typical.insurance * 12);
   state.otherFixedOpex = Math.round(typical.otherOpex);
 }

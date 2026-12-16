@@ -48,7 +48,9 @@ function updateUI() {
   document.getElementById('sim-daily-avg-badge').textContent = `ממוצע ~${calc.dailyAvg.toFixed(1)} שיעורים/יום`;
   document.getElementById('slider-total-debt-tag').textContent = fmtCurrency(calc.totalPrincipal);
   document.getElementById('val-dad-loan').textContent = fmtNumber(state.dadLoan);
-  document.getElementById('val-car-loan').textContent = fmtNumber(state.carLoan);
+  const loanInput = document.getElementById('input-car-loan');
+  if (document.activeElement !== loanInput) loanInput.value = state.carLoan;
+  document.getElementById('val-car-loan-needed').textContent = fmtCurrency(state.carLoanNeeded);
   document.getElementById('val-car-rate').textContent = state.carLoanRate.toFixed(2);
 
   document.getElementById('car-loan-mode-badge').textContent = state.repaymentMode === 'spitzer'

@@ -40,6 +40,7 @@ function setCarLoanTerm(term) {
  */
 function syncSlidersFromState() {
   document.getElementById('slider-dad-loan').value = state.dadLoan;
+  document.getElementById('slider-car-loan').value = state.carLoan;
   document.getElementById('slider-car-rate').value = state.carLoanRate;
   document.getElementById('slider-dad').value = state.dadTarget;
   document.getElementById('slider-lessons').value = state.monthlyLessons;
@@ -57,6 +58,7 @@ function applyPreset(presetKey) {
 
   if (presetKey === 'rav4') {
     state.dadLoan = 100000;
+    state.carLoan = 90000;
     state.carLoanRate = 7.5;
     state.repaymentMode = 'spitzer';
     state.carLoanTerm = 48;
@@ -94,6 +96,7 @@ function applyPreset(presetKey) {
 function bindSimulatorInputs() {
   const bindings = [
     ['slider-dad-loan', 'dadLoan'],
+    ['slider-car-loan', 'carLoan'],
     ['slider-car-rate', 'carLoanRate'],
     ['slider-dad', 'dadTarget'],
     ['slider-lessons', 'monthlyLessons'],
@@ -111,6 +114,21 @@ function bindSimulatorInputs() {
       state[key] = Number(e.target.value);
       updateUI();
     });
+  });
+
+  // Exact amount typed in the box next to the bank-loan slider
+  const loanInput = document.getElementById('input-car-loan');
+  loanInput.addEventListener('change', () => {
+    const v = Math.round(Number(loanInput.value));
+    if (loanInput.value === '' || !Number.isFinite(v) || v < 0 || v > 400000) {
+      loanInput.value = state.carLoan;
+      showToast('סכום ההלוואה צריך להיות בין 0 ל-400,000 ₪', 'error');
+      return;
+    }
+    state.activePreset = 'custom';
+    state.carLoan = v;
+    document.getElementById('slider-car-loan').value = v;
+    updateUI();
   });
 
   document.getElementById('btn-reset-sim').addEventListener('click', () => {

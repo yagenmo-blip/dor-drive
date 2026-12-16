@@ -263,11 +263,19 @@ function updateBudgetSummary(calc) {
   setTxt('setup-sum-dad', `-${fmtCurrency(state.dadLoan)}`);
   setTxt('setup-sum-sale', `-${fmtCurrency(state.carSale)}`);
   setTxt('setup-sum-vat', `-${fmtCurrency(state.vatRefund)}`);
-  setTxt('setup-sum-loan', fmtCurrency(state.carLoan));
-  const surplus = state.dadLoan + state.carSale + state.vatRefund - state.setupTotal;
-  setTxt('setup-sum-note', surplus > 0
-    ? `המימון מכסה את כל עלות ההקמה, ואין צורך בהלוואה מהבנק (נשארים ${fmtCurrency(surplus)}). את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.`
-    : 'את ההלוואה מאבא ואת מכירת הרכב הישן משנים בסימולטור.');
+  setTxt('setup-sum-loan', fmtCurrency(state.carLoanNeeded));
+  setTxt('setup-sum-actual', fmtCurrency(state.carLoan));
+  const gap = state.financingGap;
+  const gapEl = document.getElementById('setup-sum-gap');
+  if (gapEl) {
+    gapEl.textContent = gap > 0
+      ? `ההלוואה גדולה ב-${fmtCurrency(gap)} ממה שנדרש. העודף נכנס לרזרבה של העסק בחודש ההשקה.`
+      : gap < 0
+        ? `חסרים ${fmtCurrency(-gap)} כדי לכסות את עלות ההקמה. הסכום יורד מהרזרבה בחודש ההשקה.`
+        : 'ההלוואה מכסה בדיוק את עלות ההקמה.';
+    gapEl.className = `text-xs font-bold leading-relaxed ${gap < 0 ? 'text-red-400' : gap > 0 ? 'text-limePulse-400' : 'text-slate-300'}`;
+  }
+  setTxt('setup-sum-note', 'את סכום ההלוואה מהבנק, ההלוואה מאבא ומכירת הרכב הישן משנים בסימולטור.');
 
   // Simulator + overview readouts
   setTxt('sim-setup-total', fmtCurrency(state.setupTotal));

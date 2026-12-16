@@ -50,6 +50,8 @@ function buildPrintReport() {
         <table class="pr-table">
           ${row('הלוואה מאבא (0%)', fmtCurrency(state.dadLoan))}
           ${row('הלוואת הבנק', fmtCurrency(state.carLoan))}
+          ${row('נדרש לפי עלות ההקמה', fmtCurrency(state.carLoanNeeded))}
+          ${state.financingGap ? row(state.financingGap > 0 ? 'יתרה לרזרבה בפתיחה' : 'חסר מימון בפתיחה', fmtCurrency(Math.abs(state.financingGap))) : ''}
           ${row('ריבית שנתית', `${state.carLoanRate.toFixed(2)}%`)}
           ${row('מסלול סילוק', modeText)}
           ${row('תקציב החזר חודשי', fmtCurrency(state.dadTarget))}

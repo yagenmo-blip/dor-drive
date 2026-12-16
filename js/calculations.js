@@ -114,6 +114,13 @@ function calculateFinancials() {
   // Introductory setup/bridge rows (Feb & Mar 2027): no lessons yet, only one-time items of those months
   [['2027-02', 'פברואר 2027 (השקה)'], ['2027-03', 'מרץ 2027 (קיזוז גישור)']].forEach(([ym, label], i) => {
     const once = onceItemsIn(ym);
+    if (i === 0 && state.financingGap) {
+      // Bank loan larger/smaller than the setup needs: the difference starts the reserve
+      once.net += state.financingGap;
+      once.events.unshift(state.financingGap > 0
+        ? `יתרת מימון מעבר לעלות ההקמה: ${fmtCurrency(state.financingGap)} לרזרבה`
+        : `חסר מימון לעלות ההקמה: ${fmtCurrency(-state.financingGap)}`);
+    }
     cumulativeReserve += once.net;
     schedule.push({
       index: i + 1,

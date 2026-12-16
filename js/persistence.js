@@ -8,8 +8,8 @@ const BACKUP_VERSION = 1;
 const SIM_KEYS = [
   'activePreset', 'dadLoan', 'carLoanRate', 'repaymentMode', 'carLoanTerm',
   'dadTarget', 'monthlyLessons', 'lessonPrice', 'monthlyTests',
-  'fuelPerLesson', 'salaryTarget', 'carSale'
-  // carLoan, vatRefund, insurance and other expenses are calculated from the lists in budget.js
+  'fuelPerLesson', 'salaryTarget', 'carSale', 'carLoan'
+  // vatRefund, insurance and other expenses are calculated from the lists in budget.js
 ];
 
 function getSimSnapshot() {

@@ -40,7 +40,7 @@ const HEBREW_MONTHS = [
 const state = {
   activePreset: 'rav4',
   dadLoan: 100000,            // Father loan at 0% interest
-  carLoan: 86441,             // Car finance company loan at market interest rate
+  carLoan: 90000,             // Bank loan at market interest rate (amount set by the user)
   carLoanRate: 7.5,           // Annual market interest rate (%)
   repaymentMode: 'spitzer',   // 'spitzer' (fixed 36/48/60 term) or 'avalanche' (accelerated payoff)
   carLoanTerm: 48,            // 36, 48, or 60 months for Spitzer mode
