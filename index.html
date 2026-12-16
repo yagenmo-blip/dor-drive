@@ -105,9 +105,9 @@
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
             <span class="hidden sm:inline">מדריך</span>
           </a>
-          <button id="btn-install" type="button" aria-label="שמירה במסך הבית" class="hidden shrink-0 items-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-bold bg-signal-500 text-ink-900 hover:bg-signal-400 transition-colors">
+          <button id="btn-install" type="button" title="שמירה במסך הבית בטלפון או במחשב" class="hidden shrink-0 items-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-bold bg-signal-500 text-ink-900 hover:bg-signal-400 transition-colors">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
-            <span class="hidden sm:inline">שמירה במסך הבית</span>
+            <span>שמירה במסך הבית</span>
           </button>
           <button id="btn-logout" type="button" aria-label="יציאה" title="יציאה" class="shrink-0 flex items-center justify-center w-11 min-h-[44px] rounded-xl bg-ink-800 text-paper border border-ink-700 hover:bg-ink-700 transition-colors">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h11"/></svg>
@@ -1138,24 +1138,54 @@
   <dialog id="install-dialog" dir="rtl" aria-labelledby="install-dialog-title" class="w-[min(92vw,420px)] rounded-3xl p-0 bg-obsidian-900 text-white shadow-2xl">
     <div class="p-6">
       <h2 id="install-dialog-title" class="font-display text-xl font-extrabold">שמירה במסך הבית</h2>
-      <ol data-platform="ios" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
-        <li>פתחו את האתר ב-<strong class="text-white">ספארי</strong> (לא מתוך וואטסאפ או אפליקציה אחרת).</li>
-        <li>לחצו על כפתור <strong class="text-white">השיתוף</strong> — הריבוע עם החץ למעלה, בתחתית המסך.</li>
-        <li>גללו ובחרו <strong class="text-white">"הוספה למסך הבית"</strong>.</li>
-        <li>לחצו <strong class="text-white">"הוסף"</strong>. האייקון הצהוב יופיע במסך הבית.</li>
-      </ol>
-      <ol data-platform="android" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
-        <li>פתחו את האתר ב-<strong class="text-white">כרום</strong>.</li>
-        <li>לחצו על <strong class="text-white">שלוש הנקודות</strong> בפינה העליונה.</li>
-        <li>בחרו <strong class="text-white">"התקנת אפליקציה"</strong> או <strong class="text-white">"הוספה למסך הבית"</strong>.</li>
-        <li>אשרו. האייקון הצהוב יופיע במסך הבית.</li>
-      </ol>
-      <ol data-platform="desktop" class="hidden list-decimal pr-5 mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
-        <li>פתחו את האתר ב-<strong class="text-white">כרום</strong> או ב-<strong class="text-white">Edge</strong>.</li>
-        <li>בשורת הכתובת למעלה לחצו על אייקון <strong class="text-white">ההתקנה</strong> (מסך עם חץ), או בתפריט ⋮ בחרו "התקנת דור דרייב".</li>
-        <li>אשרו. האפליקציה תיפתח בחלון משלה ותופיע בתפריט התחל ובשולחן העבודה.</li>
-      </ol>
-      <p class="text-xs text-slate-400 mt-4">הנתונים נשארים במכשיר הזה. פרטים נוספים ב<a href="guide.html#install" target="_blank" rel="noopener" class="font-bold text-limePulse-400 underline underline-offset-4">מדריך</a>.</p>
+      <p class="text-sm text-slate-400 mt-1">האפליקציה תיפתח מאייקון, כמו כל אפליקציה אחרת. איפה לשמור?</p>
+
+      <div class="grid grid-cols-2 gap-2 mt-4 p-1 rounded-2xl bg-obsidian-950 border border-slate-800" role="group" aria-label="בחירת מכשיר">
+        <button type="button" data-install-tab="phone" aria-pressed="true" class="install-tab flex items-center justify-center gap-2 min-h-[44px] rounded-xl text-sm font-bold">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          בטלפון
+        </button>
+        <button type="button" data-install-tab="desktop" aria-pressed="false" class="install-tab flex items-center justify-center gap-2 min-h-[44px] rounded-xl text-sm font-bold">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          במחשב
+        </button>
+      </div>
+
+      <!-- One-click install (only when this browser offers it, e.g. Chrome / Edge / Android) -->
+      <div id="install-now-box" class="hidden mt-4 rounded-2xl border border-limePulse-500/40 bg-limePulse-500/10 p-3">
+        <p class="text-sm text-slate-200">המכשיר הזה מאפשר לשמור בלחיצה אחת:</p>
+        <button id="install-now" type="button" class="w-full mt-2 min-h-[44px] rounded-xl bg-signal-500 text-ink-900 font-extrabold hover:bg-signal-400">שמירה עכשיו במכשיר הזה</button>
+      </div>
+
+      <div data-install-panel="phone">
+        <h3 class="mt-4 text-sm font-extrabold text-white">אייפון / אייפד</h3>
+        <ol class="list-decimal pr-5 mt-2 space-y-1.5 text-sm leading-relaxed text-slate-300">
+          <li>פתחו את האתר ב-<strong class="text-white">ספארי</strong> (לא מתוך וואטסאפ או אפליקציה אחרת).</li>
+          <li>לחצו על כפתור <strong class="text-white">השיתוף</strong>: הריבוע עם החץ למעלה, בתחתית המסך.</li>
+          <li>גללו ובחרו <strong class="text-white">"הוספה למסך הבית"</strong>, ואז <strong class="text-white">"הוסף"</strong>.</li>
+        </ol>
+        <h3 class="mt-4 text-sm font-extrabold text-white">אנדרואיד</h3>
+        <ol class="list-decimal pr-5 mt-2 space-y-1.5 text-sm leading-relaxed text-slate-300">
+          <li>פתחו את האתר ב-<strong class="text-white">כרום</strong>.</li>
+          <li>לחצו על <strong class="text-white">שלוש הנקודות</strong> בפינה העליונה.</li>
+          <li>בחרו <strong class="text-white">"התקנת אפליקציה"</strong> או <strong class="text-white">"הוספה למסך הבית"</strong> ואשרו.</li>
+        </ol>
+        <div id="install-phone-link" class="mt-4 rounded-2xl bg-obsidian-950 border border-slate-800 p-3">
+          <p class="text-xs text-slate-400">אתם במחשב? שלחו לטלפון את הקישור ופתחו אותו שם:</p>
+          <p dir="ltr" class="mt-1 text-sm font-bold text-white break-all" id="install-url">https://yagenmo-blip.github.io/dor-drive/</p>
+          <button id="install-copy-link" type="button" class="mt-2 w-full min-h-[44px] rounded-xl bg-ink-800 text-paper border border-ink-700 font-bold hover:bg-ink-700">העתקת הקישור</button>
+        </div>
+      </div>
+
+      <div data-install-panel="desktop" class="hidden">
+        <ol class="list-decimal pr-5 mt-4 space-y-1.5 text-sm leading-relaxed text-slate-300">
+          <li>פתחו את האתר ב-<strong class="text-white">כרום</strong> או ב-<strong class="text-white">Edge</strong>.</li>
+          <li>בשורת הכתובת למעלה לחצו על אייקון <strong class="text-white">ההתקנה</strong> (מסך עם חץ), או בתפריט ⋮ בחרו "התקנת דור דרייב".</li>
+          <li>אשרו. האפליקציה תיפתח בחלון משלה ותופיע בתפריט התחל ובשולחן העבודה.</li>
+        </ol>
+        <p class="mt-3 text-xs text-slate-400">במק עם ספארי: בתפריט "קובץ" בחרו "הוספה ל-Dock".</p>
+      </div>
+      <p class="text-xs text-slate-400 mt-4">הנתונים נשמרים בכל מכשיר בנפרד. בפתיחה הראשונה מקלידים את הסיסמה. פרטים נוספים ב<a href="guide.html#install" target="_blank" rel="noopener" class="font-bold text-limePulse-400 underline underline-offset-4">מדריך</a>.</p>
       <button id="install-dialog-close" type="button" class="w-full mt-5 min-h-[44px] rounded-xl bg-ink-900 text-paper font-bold hover:bg-ink-800">הבנתי</button>
     </div>
   </dialog>
